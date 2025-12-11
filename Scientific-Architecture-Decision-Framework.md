@@ -1,7 +1,3 @@
-# Scientific Architecture Decision Framework
-## LLM-Based Requirements Engineering Assistant
-
----
 
 ## 1. CONTEXT MANAGEMENT STRATEGY
 
