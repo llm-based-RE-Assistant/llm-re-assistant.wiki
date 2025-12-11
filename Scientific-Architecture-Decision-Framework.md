@@ -138,29 +138,35 @@ def select_model(task_type, project_size, budget_constraint):
 **Based on Cost Analysis from Literature:**
 
 ```
-┌──────────────────────────────────────────────────────┐                       ┌──────────────────────────────────────────────────────┐
-│ STAGE 1: Input Optimization (Preprocessing)          │                       │ STAGE 2: Processing Optimization (Smart Routing)     │
-├──────────────────────────────────────────────────────┤├──────────────────────────────────────────────────────┤
-│ Technique: Summarization + Chunking                  ││ Technique: Task-based model routing                  │
-│ Example: User uploads 50-page requirements doc       ││ Rule: Use cheapest model that meets quality threshold│
-│ ├─ Without optimization: 50 pages × 300 words/page   ││                                                      │
-│ │  × 1.3 tokens/word = 19,500 tokens                 ││ Example Decision Tree:                               │
-│ │  Cost: $0.20 per analysis (GPT-4)                  ││ IF task = "syntax check":                            │
-│ └─ With summarization: Extract key points = 2,000    ││    USE local_llama (FREE)                            │
-│    tokens. Cost: $0.02 (90% reduction)               ││ ELIF task = "simple extraction":                     │
-│                                                      ││    USE gpt-3.5 ($0.002/1K)                           │
-│ Evidence: Paper [26] achieved 60-80% context         ││ ELIF task = "complex reasoning":                     │
-│ reduction using RAG chunking                         ││    USE gpt-4 ($0.03/1K)                              │
-│                                                      ││                                                      │
+┌──────────────────────────────────────────────────────┐
+│ STAGE 1: Input Optimization (Preprocessing)          │
+├──────────────────────────────────────────────────────┤
+│ Technique: Summarization + Chunking                  │
+│ Example: User uploads 50-page requirements doc       │
+│ ├─ Without optimization: 50 pages × 300 words/page   │
+│ │  × 1.3 tokens/word = 19,500 tokens                 │
+│ │  Cost: $0.20 per analysis (GPT-4)                  │
+│ └─ With summarization: Extract key points = 2,000    │
+│    tokens. Cost: $0.02 (90% reduction)               │
+│                                                      │
+│ Evidence: Paper [26] achieved 60-80% context         │
+│ reduction using RAG chunking                         │
 └──────────────────────────────────────────────────────┘
               ↓
-
-
-
-
-
-
-
+┌──────────────────────────────────────────────────────┐
+│ STAGE 2: Processing Optimization (Smart Routing)     │
+├──────────────────────────────────────────────────────┤
+│ Technique: Task-based model routing                  │
+│ Rule: Use cheapest model that meets quality threshold│
+│                                                      │
+│ Example Decision Tree:                               │
+│ IF task = "syntax check":                            │
+│    USE local_llama (FREE)                            │
+│ ELIF task = "simple extraction":                     │
+│    USE gpt-3.5 ($0.002/1K)                           │
+│ ELIF task = "complex reasoning":                     │
+│    USE gpt-4 ($0.03/1K)                              │
+│                                                      │
 │ Evidence: Paper [13] shows GPT-3.5 achieves 72%      │
 │ similarity vs GPT-4's 71% for elicitation            │
 └──────────────────────────────────────────────────────┘
