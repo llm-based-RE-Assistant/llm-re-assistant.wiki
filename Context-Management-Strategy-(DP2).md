@@ -85,7 +85,7 @@ def get_context_large_project(current_query, requirement_graph):
     # Token estimate: ~2K tokens (regardless of total project size!)
 ```
 ---
-#### Graph-RAG Implementation Details
+**Graph-RAG Implementation Details**
 **Step 1: Build Knowledge Graph**
 ```python
 def build_requirement_graph(requirements):
