@@ -149,6 +149,7 @@ def validate_requirements_batch(requirements):
 ```
 ---
 ### Final Cost Analysis (50-Requirement Project)
+
 Optimization Layer | Cost Reduction | Cumulative Cost
 -- | -- | --
 Baseline (GPT-4 everywhere) | - | $7.05
@@ -159,6 +160,7 @@ Batch Processing | 20% on validation | $1.50
 
 **Total Savings: 79% (.05 → .50)**
 ---
+
 ### Cost vs Human RE Consultant
 **Human Baseline (from literature and industry standards):**
 
