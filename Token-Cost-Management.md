@@ -152,12 +152,12 @@ def validate_requirements_batch(requirements):
 Optimization Layer | Cost Reduction | Cumulative Cost
 -- | -- | --
 Baseline (GPT-4 everywhere) | - | $7.05
-+ Task-Specific Models | 45% | $3.85
-+ Graph-RAG Context | Additional 60% on generation | $2.55
-+ Caching | 40% on cacheable queries | $1.80
-+ Batch Processing | 20% on validation | $1.50
+Task-Specific Models | 45% | $3.85
+Graph-RAG Context | Additional 60% on generation | $2.55
+Caching | 40% on cacheable queries | $1.80
+Batch Processing | 20% on validation | $1.50
 
-Total Savings: 79% ($7.05 → $1.50)
+**Total Savings: 79% (.05 → .50)**
 ---
 ### Cost vs Human RE Consultant
 **Human Baseline (from literature and industry standards):**
