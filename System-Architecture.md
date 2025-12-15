@@ -183,5 +183,38 @@ Verification Agent:
 → SMT solver: UNSAT (contradiction)
 → Explanation: "FR1 and FR2 conflict for premium users"
 → Suggestion: "Clarify: Does FR2 override FR1 for premium users?"
+```
+---
+
+### Shared Workspace (Multi-Agent Coordination)
+**Design:** Inspired by Paper [28] MARE framework
+
+**Structure:**
+```json
+{
+  "artifact_id": "REQ_001",
+  "content": "The system shall authenticate users within 2 seconds",
+  "type": "functional_requirement",
+  "created_by": "Elicitation_Agent",
+  "validated_by": "Validation_Agent",
+  "validated_at": "2024-12-13T10:30:00Z",
+  "confidence_score": 0.92,
+  "issues": [],
+  "metadata": {
+    "source_turn": 5,
+    "stakeholder": "Security Lead",
+    "priority": "High"
+  }
+}
+```
+
+**Coordination Rules:**
+1. Only Elicitation Agent can CREATE artifacts
+2. Only Validation Agent can VALIDATE artifacts
+3. Only Documentation Agent can PUBLISH artifacts
+4. Verification Agent can FLAG artifacts for review
+5. All agents can READ all artifacts
 
 ---
+
+
