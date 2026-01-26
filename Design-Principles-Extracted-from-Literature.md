@@ -3,9 +3,9 @@ Based on our systematic review of 35+ papers across 5 RE subprocesses, we extrac
 ---
 | DP | Principle Statement |
 |----|---------------------|
-| DP1 | For multi-task RE assistants, allocate different language models to different subprocesses based on required precision and cost constraints rather than using a single universal model. |
-| DP2 | For large-scale RE contexts, design context management using structured retrieval over requirement artifacts instead of monolithic prompt contexts to maintain reasoning quality at scale. |
-| DP3 | For complex RE workflows, decompose functionality into specialized agents with defined roles instead of a monolithic agent to improve completeness and correctness. |
+| DP1 | For LLM-based requirement engineering assistants that support multiple subprocesses, design the system to allocate different language models to different tasks based on their precision requirements and cost constraints rather than using a single universal model. |
+| DP2 | For requirement engineering tasks involving large and evolving requirement sets, design the assistant to use structured retrieval over requirement artifacts instead of full conversational context to preserve reasoning accuracy while reducing computational cost. |
+| DP3 | For complex requirement engineering workflows that involve elicitation, analysis, validation, and documentation, design the assistant as a set of specialized cooperating agents rather than as a single monolithic agent to improve completeness and correctness. |
 | DP4 | For requirement elicitation in domains where stakeholders provide incomplete specifications, design the RE assistant to use domain ontologies and semantic inference rules to systematically uncover implicit requirements and improve completeness. |
 | DP5 | For consistency and correctness validation in safety-critical or logic-intensive requirements, design the RE assistant to combine probabilistic LLM-based analysis with deterministic formal verification mechanisms to achieve high precision while maintaining scalability. | 
 | DP6 | For LLM-generated requirements, design the RE assistant with iterative refinement cycles that incorporate stakeholder feedback and automated quality checks to progressively improve requirement correctness and resolve ambiguity. |
